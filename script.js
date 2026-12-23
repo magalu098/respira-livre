@@ -72,6 +72,11 @@ function aplicarTema() {
         botao.textContent = dark ? "Modo claro" : "Modo escuro";
     }
 
+    const settingsThemeLabel = $("settingsThemeLabel");
+    const settingsThemeDescription = $("settingsThemeDescription");
+    if (settingsThemeLabel) settingsThemeLabel.textContent = dark ? "Usar modo claro" : "Usar modo escuro";
+    if (settingsThemeDescription) settingsThemeDescription.textContent = dark ? "Alternar aparência" : "Alternar aparência";
+
     if (consentimento === "accepted" && temaCookie !== tema) {
         setCookie("respira_tema", tema, 365);
     }
@@ -395,6 +400,190 @@ function renderCalendar(monthDate = new Date()) {
     });
 }
 
+const achievementDefinitions = [
+    { id: "first-step", days: 1, title: "Primeiro passo", description: "Completou seu primeiro dia sem fumar.", icon: "🌱" },
+    { id: "three-days", days: 3, title: "Força de vontade", description: "Manteve o compromisso por 3 dias.", icon: "🔥" },
+    { id: "one-week", days: 7, title: "Uma semana", description: "Alcançou 7 dias de liberdade.", icon: "7" },
+    { id: "two-weeks", days: 14, title: "Dois braços", description: "Conquistou 14 dias seguidos.", icon: "14" },
+    { id: "one-month", days: 30, title: "Um mês livre", description: "Completou 30 dias sem fumar.", icon: "30" },
+    { id: "two-months", days: 60, title: "Novo ritmo", description: "Conquistou 60 dias de constância.", icon: "60" },
+    { id: "three-months", days: 90, title: "Grande conquista", description: "Completou 90 dias sem fumar.", icon: "🏆" },
+    { id: "six-months", days: 180, title: "Metade do ano", description: "Alcançou 180 dias de progresso.", icon: "180" },
+    { id: "one-year", days: 365, title: "Um ano livre", description: "Completou um ano inteiro sem fumar.", icon: "★" }
+];
+
+function showOpeningAnimation() {
+    if (sessionStorage.getItem("respiraOpeningShown") === "true") return;
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    sessionStorage.setItem("respiraOpeningShown", "true");
+
+    const opening = document.createElement("div");
+    opening.className = "opening-animation";
+    opening.setAttribute("role", "dialog");
+    opening.setAttribute("aria-label", "Respira Livre");
+    opening.innerHTML = `
+        <button class="opening-skip" type="button" aria-label="Pular animação de abertura">Pular</button>
+        <div class="opening-aura" aria-hidden="true">
+            <span></span><span></span><span></span>
+        </div>
+        <div class="opening-content">
+            <div class="opening-brand" aria-hidden="true">
+                <svg viewBox="0 0 32 32">
+                    <path d="M24.7 5.6C15.1 6.2 8.5 11.1 8.5 18.1c0 4.1 3 7.3 7.2 7.3 7.1 0 10.8-7.3 9-19.8Z"/>
+                    <path d="M7.5 26.5c4.3-5.8 8.4-9.6 13.7-13.4"/>
+                </svg>
+            </div>
+            <p class="opening-kicker">RESPIRA LIVRE</p>
+            <h2>Hoje é o início<br><span>da sua liberdade.</span></h2>
+            <div class="opening-cigarette" aria-hidden="true">
+                <span class="opening-cigarette-body"></span>
+                <span class="opening-cigarette-filter"></span>
+                <span class="opening-cinder"></span>
+                <span class="opening-smoke opening-smoke-one"></span>
+                <span class="opening-smoke opening-smoke-two"></span>
+                <span class="opening-smoke opening-smoke-three"></span>
+            </div>
+            <p class="opening-mantra">Uma escolha. Um dia. Uma nova vida.</p>
+        </div>
+    `;
+
+    document.body.appendChild(opening);
+    document.body.classList.add("opening-active");
+
+    let closing = false;
+    const closeOpening = () => {
+        if (closing) return;
+        closing = true;
+        opening.classList.add("closing");
+        window.setTimeout(() => {
+            opening.remove();
+            document.body.classList.remove("opening-active");
+        }, reduceMotion ? 100 : 700);
+    };
+
+    opening.querySelector(".opening-skip")?.addEventListener("click", closeOpening);
+    window.setTimeout(closeOpening, reduceMotion ? 500 : 4300);
+}
+
+function showCigaretteExtinguishedAnimation(title) {
+    const existing = document.querySelector(".cigarette-animation");
+    if (existing) existing.remove();
+
+    const animation = document.createElement("div");
+    animation.className = "cigarette-animation";
+    animation.setAttribute("role", "status");
+    animation.setAttribute("aria-live", "polite");
+    animation.innerHTML = `
+        <div class="cigarette-scene">
+            <div class="cigarette-wrap" aria-hidden="true">
+                <span class="cigarette-body"></span>
+                <span class="cigarette-tip"></span>
+                <span class="cigarette-smoke smoke-one"></span>
+                <span class="cigarette-smoke smoke-two"></span>
+            </div>
+            <strong>Conquista desbloqueada</strong>
+            <span>${title}</span>
+        </div>
+    `;
+    document.body.appendChild(animation);
+    window.setTimeout(() => animation.remove(), 3000);
+}
+
+function getUnlockedAchievements() {
+    try {
+        const saved = JSON.parse(localStorage.getItem("unlockedAchievements") || "[]");
+        return Array.isArray(saved) ? saved : [];
+    } catch {
+        return [];
+    }
+}
+
+function renderAchievements(bestStreak) {
+    const list = $("achievementList");
+    if (!list) return;
+
+    const unlocked = getUnlockedAchievements();
+    const newlyUnlocked = [];
+
+    achievementDefinitions.forEach((achievement) => {
+        if (bestStreak >= achievement.days && !unlocked.includes(achievement.id)) {
+            unlocked.push(achievement.id);
+            newlyUnlocked.push(achievement);
+        }
+    });
+
+    if (newlyUnlocked.length) {
+        localStorage.setItem("unlockedAchievements", JSON.stringify(unlocked));
+        const latest = newlyUnlocked[newlyUnlocked.length - 1];
+        showToast(`Conquista desbloqueada: ${latest.title}`);
+        showNotification("Nova conquista — Respira Livre", latest.title);
+        showCigaretteExtinguishedAnimation(latest.title);
+    }
+
+    list.innerHTML = achievementDefinitions.map((achievement) => {
+        const isUnlocked = unlocked.includes(achievement.id);
+        const progress = isUnlocked ? 100 : Math.min(100, (bestStreak / achievement.days) * 100);
+        const remaining = Math.max(0, achievement.days - bestStreak);
+
+        return `
+            <article class="achievement ${isUnlocked ? "concluida" : "bloqueada"}" id="conquista-${achievement.id}">
+                <div class="achievement-main">
+                    <div class="achievement-icon ${isUnlocked ? "unlocked" : ""}" aria-hidden="true">${achievement.icon}</div>
+                    <div class="achievement-copy">
+                        <h3>${achievement.title}</h3>
+                        <p>${achievement.description}</p>
+                    </div>
+                </div>
+                <div class="achievement-status">
+                    <span class="lock">${isUnlocked ? "✓" : "○"}</span>
+                    <div class="achievement-progress" aria-label="${isUnlocked ? "Conquista concluída" : `${Math.round(progress)} por cento concluído`}">
+                        <div style="width: ${progress}%"></div>
+                    </div>
+                    <small>${isUnlocked ? "Conquistada" : `${remaining} dia${remaining === 1 ? "" : "s"} restante${remaining === 1 ? "" : "s"}`}</small>
+                </div>
+            </article>
+        `;
+    }).join("");
+
+    if ($("achievementCount")) {
+        $("achievementCount").textContent = `${unlocked.length} de ${achievementDefinitions.length}`;
+    }
+}
+
+function renderLevel(bestStreak) {
+    const levels = [
+        { min: 0, name: "Começo", description: "Você deu o primeiro passo. Continue construindo sua sequência." },
+        { min: 3, name: "Constância", description: "Você já está criando uma rotina nova." },
+        { min: 7, name: "Fortalecimento", description: "Uma semana mostrou que o hábito pode mudar." },
+        { min: 30, name: "Resiliência", description: "Você construiu uma base sólida para continuar." },
+        { min: 90, name: "Conquista", description: "Seu progresso já virou uma grande transformação." },
+        { min: 365, name: "Liberdade", description: "Um ano inteiro de escolhas que cuidam de você." }
+    ];
+
+    let levelIndex = 0;
+    levels.forEach((level, index) => {
+        if (bestStreak >= level.min) levelIndex = index;
+    });
+
+    const level = levels[levelIndex];
+    const nextLevel = levels[levelIndex + 1];
+    const progress = nextLevel
+        ? Math.min(100, ((bestStreak - level.min) / (nextLevel.min - level.min)) * 100)
+        : 100;
+
+    if ($("levelNumber")) $("levelNumber").textContent = String(levelIndex + 1);
+    if ($("levelName")) $("levelName").textContent = level.name;
+    if ($("levelDescription")) $("levelDescription").textContent = level.description;
+    if ($("levelPill")) $("levelPill").textContent = `Nível ${levelIndex + 1} · ${level.name}`;
+    if ($("levelBar")) $("levelBar").style.width = `${progress}%`;
+    if ($("levelProgressText")) {
+        $("levelProgressText").textContent = nextLevel
+            ? `${bestStreak} / ${nextLevel.min} dias para o próximo nível`
+            : "Nível máximo alcançado";
+    }
+}
+
 function updateJourney() {
     const startValue = localStorage.getItem("journeyStartDate");
     if (!startValue) return;
@@ -433,14 +622,23 @@ function updateJourney() {
     if ($("currentStreak")) $("currentStreak").textContent = String(days);
     if ($("bestStreak")) $("bestStreak").textContent = String(bestStreak);
 
-    const goalDays = days < 1 ? 1 : days < 3 ? 3 : days < 7 ? 7 : days < 30 ? 30 : 90;
-    const previousGoal = goalDays === 1 ? 0 : goalDays === 3 ? 1 : goalDays === 7 ? 3 : goalDays === 30 ? 7 : 30;
-    const progress = Math.min(100, ((days - previousGoal) / Math.max(1, goalDays - previousGoal)) * 100);
-    if ($("goalText")) $("goalText").textContent = `${days} / ${goalDays} dias`;
-    if ($("progressBar")) $("progressBar").style.width = `${Math.max(0, progress)}%`;
-    if ($("proximaConquista")) {
-        const labels = { 1: "Primeiro passo", 3: "Força de vontade", 7: "Uma semana", 30: "Um mês livre", 90: "Grande conquista" };
-        $("proximaConquista").textContent = labels[goalDays];
+    renderAchievements(bestStreak);
+    renderLevel(bestStreak);
+
+    const goalSequence = achievementDefinitions.map((achievement) => achievement.days);
+    const goalDays = goalSequence.find((goal) => days < goal) || null;
+    if (goalDays) {
+        const goalIndex = goalSequence.indexOf(goalDays);
+        const previousGoal = goalIndex === 0 ? 0 : goalSequence[goalIndex - 1];
+        const progress = Math.min(100, ((days - previousGoal) / Math.max(1, goalDays - previousGoal)) * 100);
+        const achievement = achievementDefinitions[goalIndex];
+        if ($("goalText")) $("goalText").textContent = `${days} / ${goalDays} dias`;
+        if ($("progressBar")) $("progressBar").style.width = `${Math.max(0, progress)}%`;
+        if ($("proximaConquista")) $("proximaConquista").textContent = achievement.title;
+    } else {
+        if ($("goalText")) $("goalText").textContent = `${days} dias`;
+        if ($("progressBar")) $("progressBar").style.width = "100%";
+        if ($("proximaConquista")) $("proximaConquista").textContent = "Jornada extraordinária";
     }
 
     renderProgressChart();
@@ -667,8 +865,32 @@ function exportJourneyPdf() {
     pdf.save("respira-livre-resumo.pdf");
 }
 
+function closeSettingsMenu() {
+    $("settingsMenu")?.classList.add("hidden");
+    if ($("settingsTrigger")) $("settingsTrigger").setAttribute("aria-expanded", "false");
+}
+
+if ($("settingsTrigger")) {
+    $("settingsTrigger").addEventListener("click", (event) => {
+        event.stopPropagation();
+        const menu = $("settingsMenu");
+        if (!menu) return;
+        const isHidden = menu.classList.toggle("hidden");
+        $("settingsTrigger").setAttribute("aria-expanded", String(!isHidden));
+    });
+}
+
+document.addEventListener("click", (event) => {
+    if (!$("settingsWrap")?.contains(event.target)) closeSettingsMenu();
+});
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeSettingsMenu();
+});
+
 if ($("themeBtn")) {
     $("themeBtn").addEventListener("click", () => {
+        closeSettingsMenu();
         const estaEscuro = document.body.classList.contains("dark");
         const novoTema = estaEscuro ? "light" : "dark";
 
@@ -721,12 +943,10 @@ if ($("saveProfile")) {
     });
 }
 
-if ($("openProfileSettings")) {
-    $("openProfileSettings").addEventListener("click", () => {
-        const modal = $("profileModal");
-        if (modal) {
-            modal.classList.remove("hidden");
-        }
+if ($("settingsProfile")) {
+    $("settingsProfile").addEventListener("click", () => {
+        closeSettingsMenu();
+        $("profileModal")?.classList.remove("hidden");
     });
 }
 
@@ -790,7 +1010,10 @@ if ($("panicYoutube")) {
 }
 
 if ($("exportBtn")) {
-    $("exportBtn").addEventListener("click", exportJourneyPdf);
+    $("exportBtn").addEventListener("click", () => {
+        closeSettingsMenu();
+        exportJourneyPdf();
+    });
 }
 
 if ($("startBtn")) {
@@ -798,7 +1021,10 @@ if ($("startBtn")) {
 }
 
 if ($("installBtn")) {
-    $("installBtn").addEventListener("click", installApp);
+    $("installBtn").addEventListener("click", () => {
+        closeSettingsMenu();
+        installApp();
+    });
 }
 
 if ($("relapseBtn")) {
@@ -814,7 +1040,10 @@ if ($("saveRelapse")) {
 }
 
 if ($("reminderBtn")) {
-    $("reminderBtn").addEventListener("click", openReminderModal);
+    $("reminderBtn").addEventListener("click", () => {
+        closeSettingsMenu();
+        openReminderModal();
+    });
 }
 
 if ($("closeReminder")) {
@@ -825,12 +1054,22 @@ if ($("saveReminder")) {
     $("saveReminder").addEventListener("click", saveReminder);
 }
 
+if ($("replayAchievementAnimation")) {
+    $("replayAchievementAnimation").addEventListener("click", () => {
+        showCigaretteExtinguishedAnimation("Sua nova liberdade");
+    });
+}
+
 window.addEventListener("DOMContentLoaded", () => {
+    showOpeningAnimation();
     aplicarTema();
     mostrarBannerCookies();
     renderProgressChart();
     renderCalendar(new Date());
     renderRelapseHistory();
+    const initialBestStreak = Number(localStorage.getItem("bestStreak") || 0);
+    renderAchievements(initialBestStreak);
+    renderLevel(initialBestStreak);
 
     const savedStart = localStorage.getItem("journeyStartDate");
     if (savedStart) {
