@@ -870,6 +870,47 @@ function closeSettingsMenu() {
     if ($("settingsTrigger")) $("settingsTrigger").setAttribute("aria-expanded", "false");
 }
 
+function resetJourney() {
+    [
+        "journeyStartDate",
+        "cigarettesPerDay",
+        "packPrice",
+        "cigarettesPerPack",
+        "currentStreak",
+        "bestStreak",
+        "unlockedAchievements",
+        "relapses",
+        "lastReminder"
+    ].forEach((key) => localStorage.removeItem(key));
+
+    clearInterval(window.journeyTimer);
+    window.journeyTimer = null;
+
+    $("restartJourneyModal")?.classList.add("hidden");
+    $("setupCard")?.classList.remove("hidden");
+    $("activeCard")?.classList.add("hidden");
+
+    if ($("cigarrosDia")) $("cigarrosDia").value = "";
+    if ($("precoMaco")) $("precoMaco").value = "";
+    if ($("cigarrosMaco")) $("cigarrosMaco").value = "20";
+    if ($("contadorTempo")) $("contadorTempo").textContent = "00d 00h 00m 00s";
+    if ($("dias")) $("dias").textContent = "0";
+    if ($("cigarros")) $("cigarros").textContent = "0";
+    if ($("dinheiro")) $("dinheiro").textContent = "R$ 0,00";
+    if ($("goalText")) $("goalText").textContent = "0 / 1 dia";
+    if ($("progressBar")) $("progressBar").style.width = "0%";
+    if ($("proximaConquista")) $("proximaConquista").textContent = "Primeiro passo";
+    if ($("currentStreak")) $("currentStreak").textContent = "0";
+    if ($("bestStreak")) $("bestStreak").textContent = "0";
+
+    renderAchievements(0);
+    renderLevel(0);
+    renderRelapseHistory();
+    renderCalendar(new Date());
+    renderProgressChart();
+    showToast("Jornada recomeçada. Você pode começar novamente.");
+}
+
 if ($("settingsTrigger")) {
     $("settingsTrigger").addEventListener("click", (event) => {
         event.stopPropagation();
@@ -948,6 +989,25 @@ if ($("settingsProfile")) {
         closeSettingsMenu();
         $("profileModal")?.classList.remove("hidden");
     });
+}
+
+if ($("restartJourneyBtn")) {
+    $("restartJourneyBtn").addEventListener("click", () => {
+        closeSettingsMenu();
+        $("restartJourneyModal")?.classList.remove("hidden");
+    });
+}
+
+if ($("closeRestartModal")) {
+    $("closeRestartModal").addEventListener("click", () => $("restartJourneyModal")?.classList.add("hidden"));
+}
+
+if ($("cancelRestartJourney")) {
+    $("cancelRestartJourney").addEventListener("click", () => $("restartJourneyModal")?.classList.add("hidden"));
+}
+
+if ($("confirmRestartJourney")) {
+    $("confirmRestartJourney").addEventListener("click", resetJourney);
 }
 
 if ($("closeProfileModal")) {
