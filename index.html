@@ -23,6 +23,7 @@
     <button type="button" role="menuitem" id="reminderBtn"><span class="settings-menu-icon">◷</span><span><strong>Lembrete</strong><small>Horário de foco</small></span></button>
     <button type="button" role="menuitem" id="exportBtn"><span class="settings-menu-icon">↓</span><span><strong>Exportar dados</strong><small>Baixar resumo em PDF</small></span></button>
     <button type="button" role="menuitem" id="themeBtn"><span class="settings-menu-icon">◐</span><span><strong id="settingsThemeLabel">Aparência</strong><small id="settingsThemeDescription">Modo escuro</small></span></button>
+    <button type="button" role="menuitem" id="restartJourneyBtn" class="settings-danger"><span class="settings-menu-icon">↻</span><span><strong>Recomeçar jornada</strong><small>Limpar progresso atual</small></span></button>
     <button type="button" role="menuitem" id="installBtn" hidden><span class="settings-menu-icon">⌄</span><span><strong>Instalar app</strong><small>Adicionar à tela inicial</small></span></button>
   </div>
 </div>
@@ -203,6 +204,19 @@
     </label>
 
     <button class="primary-btn full" id="saveProfile">Salvar</button>
+  </div>
+</div>
+
+<div class="modal-backdrop hidden" id="restartJourneyModal">
+  <div class="modal restart-modal">
+    <button class="modal-close" id="closeRestartModal" aria-label="Cancelar">×</button>
+    <span class="eyebrow">NOVA JORNADA</span>
+    <h2>Recomeçar do zero?</h2>
+    <p>O progresso atual, os registros de recaída e as conquistas serão apagados. Seu perfil e sua aparência serão mantidos.</p>
+    <div class="restart-actions">
+      <button class="outline-btn" id="cancelRestartJourney" type="button">Cancelar</button>
+      <button class="primary-btn" id="confirmRestartJourney" type="button">Recomeçar</button>
+    </div>
   </div>
 </div>
 
