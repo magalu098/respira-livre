@@ -305,6 +305,23 @@ header.topbar {
   background: rgba(127, 215, 181, 0.1);
 }
 
+.settings-menu button.settings-danger {
+  color: #ffd8d3;
+  border-top: 1px solid rgba(255, 170, 158, 0.12);
+  margin-top: 4px;
+  border-radius: 10px;
+}
+
+.settings-menu button.settings-danger:hover {
+  background: rgba(230, 120, 104, 0.1);
+}
+
+.settings-menu button.settings-danger .settings-menu-icon {
+  color: #f2a194;
+  border-color: rgba(242, 161, 148, 0.18);
+  background: rgba(242, 161, 148, 0.08);
+}
+
 .settings-menu button > span:last-child,
 .settings-menu button strong,
 .settings-menu button small {
@@ -2252,6 +2269,28 @@ body.opening-active {
 
 .full {
   width: 100%;
+}
+
+.restart-modal {
+  position: relative;
+  border-color: rgba(242, 161, 148, 0.22);
+}
+
+.restart-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.restart-actions button {
+  flex: 1;
+  min-height: 46px;
+}
+
+.restart-actions .primary-btn {
+  background: #b65f54;
+  border-color: #d48a7f;
+  color: #ffffff;
 }
 
 .modal-close {
