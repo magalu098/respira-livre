@@ -8,12 +8,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <link rel="manifest" href="manifest.json">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 <body>
-</header>
+<div class="settings-wrap" id="settingsWrap">
+  <button class="settings-trigger" id="settingsTrigger" type="button" aria-label="Abrir configurações" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.25a3.75 3.75 0 1 0 0 7.5 3.75 3.75 0 0 0 0-7.5Z"/><path d="m19.43 12 .04-.97-.04-.97 2.02-1.57-1.9-3.28-2.4.97a8.04 8.04 0 0 0-1.68-.97L15.1 2.7h-3.8l-.37 2.51c-.6.24-1.16.56-1.68.97l-2.4-.97-1.9 3.28 2.02 1.57-.04.97.04.97-2.02 1.57 1.9 3.28 2.4-.97c.52.41 1.08.73 1.68.97l.37 2.51h3.8l.37-2.51a8.04 8.04 0 0 0 1.68-.97l2.4.97 1.9-3.28L19.43 12Z"/></svg>
+  </button>
+  <div class="settings-menu hidden" id="settingsMenu" role="menu">
+    <div class="settings-menu-title"><span>Configurações</span><small>Personalize sua jornada</small></div>
+    <button type="button" role="menuitem" id="settingsProfile"><span class="settings-menu-icon">◉</span><span><strong>Perfil</strong><small>Nome e foto</small></span></button>
+    <button type="button" role="menuitem" id="reminderBtn"><span class="settings-menu-icon">◷</span><span><strong>Lembrete</strong><small>Horário de foco</small></span></button>
+    <button type="button" role="menuitem" id="exportBtn"><span class="settings-menu-icon">↓</span><span><strong>Exportar dados</strong><small>Baixar resumo em PDF</small></span></button>
+    <button type="button" role="menuitem" id="themeBtn"><span class="settings-menu-icon">◐</span><span><strong id="settingsThemeLabel">Aparência</strong><small id="settingsThemeDescription">Modo escuro</small></span></button>
+    <button type="button" role="menuitem" id="installBtn" hidden><span class="settings-menu-icon">⌄</span><span><strong>Instalar app</strong><small>Adicionar à tela inicial</small></span></button>
+  </div>
+</div>
 
 <main>
 <section class="hero reveal">
@@ -122,14 +134,14 @@
 </section>
 
 <section class="achievements reveal">
-  <div class="section-heading"><div><span class="eyebrow">MARCOS</span><h2>Suas conquistas</h2></div></div>
-  <div class="achievement-list">
-    <article class="achievement bloqueada" id="conquista-1"><div class="achievement-icon leaf-icon"></div><div><h3>Primeiro passo</h3><p>Complete 1 dia sem fumar.</p></div><span class="lock">○</span></article>
-    <article class="achievement bloqueada" id="conquista-2"><div class="achievement-icon strength-icon"></div><div><h3>Força de vontade</h3><p>Complete 3 dias sem fumar.</p></div><span class="lock">○</span></article>
-    <article class="achievement bloqueada" id="conquista-3"><div class="achievement-icon week-icon"></div><div><h3>Uma semana</h3><p>Complete 7 dias sem fumar.</p></div><span class="lock">○</span></article>
-    <article class="achievement bloqueada" id="conquista-4"><div class="achievement-icon month-icon"></div><div><h3>Um mês livre</h3><p>Complete 30 dias sem fumar.</p></div><span class="lock">○</span></article>
-    <article class="achievement bloqueada" id="conquista-5"><div class="achievement-icon crown-icon"></div><div><h3>Grande conquista</h3><p>Complete 90 dias sem fumar.</p></div><span class="lock">○</span></article>
+  <div class="section-heading">
+    <div><span class="eyebrow">MARCOS</span><h2>Suas conquistas</h2></div>
+    <div class="achievement-actions">
+      <button class="achievement-animation-btn" id="replayAchievementAnimation" type="button">Apagar o cigarro</button>
+      <div class="achievement-count" id="achievementCount">0 de 9</div>
+    </div>
   </div>
+  <div class="achievement-list" id="achievementList"></div>
 </section>
 
 <section class="benefits reveal"><div class="benefit-art"><div></div></div><div><span class="eyebrow">UM LEMBRETE</span><h2>Seu esforço tem valor.</h2><p>Parar de fumar pode trazer benefícios importantes à saúde. Se precisar de ajuda, converse com um profissional de saúde.</p></div></section>
@@ -163,15 +175,6 @@
   </div>
 </section>
 
-<section class="tools-section reveal">
-  <div class="section-heading"><div><span class="eyebrow">SEU CONTROLE</span><h2>Ferramentas</h2></div></div>
-  <div class="tools-grid">
-    <div class="tool-card"><div class="tool-icon">◷</div><div><h3>Lembretes</h3><p>Defina um horário para receber um lembrete de foco enquanto o site estiver aberto.</p></div><button class="mini-btn" id="reminderBtn">Configurar</button></div>
-    <div class="tool-card"><div class="tool-icon">↓</div><div><h3>Seus dados</h3><p>Exporte sua jornada em um arquivo PDF para guardar uma cópia.</p></div><button class="mini-btn" id="exportBtn">Exportar PDF</button></div>
-    <div class="tool-card"><div class="tool-icon">◐</div><div><h3>Aparência</h3><p>Alterne entre a aparência clara e escura mantendo a mesma identidade visual.</p></div><button class="mini-btn" id="themeBtn">Modo escuro</button></div>
-  </div>
-</section>
-
 <section class="profile-section reveal">
   <div class="profile-card">
     <div class="profile-identity">
@@ -180,11 +183,6 @@
         <span class="eyebrow">SEU PERFIL</span>
         <h2 id="profileGreeting">Sua jornada, do seu jeito.</h2>
       </div>
-    </div>
-    <div class="profile-actions">
-      <button class="icon-btn" id="openProfileSettings" aria-label="Configurar perfil" title="Configurar perfil">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.25a3.75 3.75 0 1 0 0 7.5 3.75 3.75 0 0 0 0-7.5Z"/><path d="m19.43 12 .04-.97-.04-.97 2.02-1.57-1.9-3.28-2.4.97a8.04 8.04 0 0 0-1.68-.97L15.1 2.7h-3.8l-.37 2.51c-.6.24-1.16.56-1.68.97l-2.4-.97-1.9 3.28 2.02 1.57-.04.97.04.97-2.02 1.57 1.9 3.28 2.4-.97c.52.41 1.08.73 1.68.97l.37 2.51h3.8l.37-2.51a8.04 8.04 0 0 0 1.68-.97l2.4.97 1.9-3.28L19.43 12Z"/></svg>
-      </button>
     </div>
   </div>
 </section>
