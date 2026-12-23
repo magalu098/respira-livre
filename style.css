@@ -211,6 +211,55 @@ header.topbar {
   gap: 10px;
 }
 
+ .top-profile {
+  position: fixed;
+  top: 18px;
+  left: 18px;
+  z-index: 80;
+  height: 46px;
+  max-width: 220px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 12px 5px 5px;
+  border: 1px solid rgba(127, 215, 181, 0.24);
+  border-radius: 999px;
+  background: rgba(9, 37, 34, 0.92);
+  box-shadow: 0 12px 32px rgba(3, 18, 16, 0.28);
+  backdrop-filter: blur(12px);
+  color: #edf5f1;
+}
+
+.top-profile-avatar {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(127, 215, 181, 0.32);
+  border-radius: 50%;
+  background: rgba(127, 215, 181, 0.12);
+  color: var(--green);
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.top-profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.top-profile > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
 .settings-wrap {
   position: fixed;
   top: 18px;
@@ -2386,6 +2435,19 @@ footer {
   .settings-wrap {
     top: 12px;
     right: 12px;
+  }
+
+  .top-profile {
+    top: 12px;
+    left: 12px;
+    height: 42px;
+    max-width: calc(100vw - 126px);
+  }
+
+  .top-profile-avatar {
+    width: 32px;
+    height: 32px;
+    flex-basis: 32px;
   }
 
   .settings-trigger {

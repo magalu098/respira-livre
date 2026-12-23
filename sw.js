@@ -1,4 +1,4 @@
-const CACHE = 'respira-livre-v5';
+const CACHE = 'respira-livre-v6';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

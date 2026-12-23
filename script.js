@@ -944,22 +944,22 @@ if ($("themeBtn")) {
 }
 
 function renderProfile() {
-    const greeting = $("profileGreeting");
-    const avatar = $("profileAvatar");
+    const topName = $("topProfileName");
+    const topAvatar = $("topProfileAvatar");
+    const topProfile = $("topProfile");
     const profileName = localStorage.getItem("profileName") || "Sua jornada";
 
-    if (greeting) {
-        greeting.textContent = `${profileName}, sua jornada do seu jeito.`;
-    }
+    if (topName) topName.textContent = profileName;
 
-    if (avatar) {
+    if (topAvatar) {
         const savedImage = localStorage.getItem("profilePhoto");
         if (savedImage) {
-            avatar.innerHTML = `<img src="${savedImage}" alt="Foto do usuário">`;
+            topAvatar.innerHTML = `<img src="${savedImage}" alt="Foto do usuário">`;
         } else {
-            avatar.textContent = "+";
+            topAvatar.textContent = profileName === "Sua jornada" ? "+" : profileName.charAt(0).toUpperCase();
         }
     }
+    if (topProfile) topProfile.setAttribute("title", profileName);
 
     const input = $("profileName");
     if (input) {
@@ -1123,6 +1123,7 @@ if ($("replayAchievementAnimation")) {
 window.addEventListener("DOMContentLoaded", () => {
     showOpeningAnimation();
     aplicarTema();
+    renderProfile();
     mostrarBannerCookies();
     renderProgressChart();
     renderCalendar(new Date());

@@ -8,11 +8,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <link rel="manifest" href="manifest.json">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 <body>
+<div class="top-profile" id="topProfile" aria-label="Perfil do usuário">
+  <div class="top-profile-avatar" id="topProfileAvatar">+</div>
+  <span id="topProfileName">Sua jornada</span>
+</div>
 <div class="settings-wrap" id="settingsWrap">
   <button class="settings-trigger" id="settingsTrigger" type="button" aria-label="Abrir configurações" aria-expanded="false">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.25a3.75 3.75 0 1 0 0 7.5 3.75 3.75 0 0 0 0-7.5Z"/><path d="m19.43 12 .04-.97-.04-.97 2.02-1.57-1.9-3.28-2.4.97a8.04 8.04 0 0 0-1.68-.97L15.1 2.7h-3.8l-.37 2.51c-.6.24-1.16.56-1.68.97l-2.4-.97-1.9 3.28 2.02 1.57-.04.97.04.97-2.02 1.57 1.9 3.28 2.4-.97c.52.41 1.08.73 1.68.97l.37 2.51h3.8l.37-2.51a8.04 8.04 0 0 0 1.68-.97l2.4.97 1.9-3.28L19.43 12Z"/></svg>
@@ -176,21 +180,12 @@
   </div>
 </section>
 
-<section class="profile-section reveal">
-  <div class="profile-card">
-    <div class="profile-identity">
-      <div class="profile-avatar" id="profileAvatar" aria-label="Foto do usuário">+</div>
-      <div>
-        <span class="eyebrow">SEU PERFIL</span>
-        <h2 id="profileGreeting">Sua jornada, do seu jeito.</h2>
-      </div>
-    </div>
-  </div>
-</section>
-
 <div class="modal-backdrop hidden" id="profileModal">
   <div class="modal profile-modal">
     <button class="modal-close" id="closeProfileModal">×</button>
+    <span class="eyebrow">PERFIL</span>
+    <h2>Configure seu perfil</h2>
+    <p>Salve seu nome uma vez e ajuste quando quiser. Também pode adicionar uma foto.</p>
 
     <label>Nome do usuário
       <input type="text" id="profileName" placeholder="Como você quer ser chamado?">
