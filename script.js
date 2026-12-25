@@ -408,6 +408,7 @@ function initializeSupabaseAuth() {
             renderProfile();
 
             if (authUser) {
+                localStorage.removeItem("respiraGuestMode");
                 setAuthGateMessage("Carregando sua jornada...");
                 await loadCloudJourney(authUser);
                 if (session?.user?.id === authUser?.id) {
@@ -420,11 +421,15 @@ function initializeSupabaseAuth() {
             } else if (event === "SIGNED_OUT") {
                 clearSignedOutJourney();
                 setAuthGateMessage("");
-                hideAuthGate();
+                showAuthGate();
                 showToast("Você saiu da conta. Seus dados continuam salvos na nuvem.");
             } else if (event === "INITIAL_SESSION") {
                 setAuthGateMessage("");
-                hideAuthGate();
+                if (localStorage.getItem("respiraGuestMode") === "true") {
+                    hideAuthGate();
+                } else {
+                    showAuthGate();
+                }
             }
         }, 0);
     });
