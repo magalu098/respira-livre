@@ -8,11 +8,59 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=10">
 <link rel="manifest" href="manifest.json">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
-<body>
+<body class="auth-gated">
+<div class="auth-gate" id="authGate" role="dialog" aria-modal="true" aria-labelledby="authGateTitle">
+  <div class="auth-gate-card">
+    <span class="auth-gate-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32"><path d="M24.7 5.6C15.1 6.2 8.5 11.1 8.5 18.1c0 4.1 3 7.3 7.2 7.3 7.1 0 10.8-7.3 9-19.8Z"/><path d="M7.5 26.5c4.3-5.8 8.4-9.6 13.7-13.4"/></svg>
+    </span>
+    <span class="eyebrow">RESPIRA LIVRE</span>
+    <h1 id="authGateTitle">Sua jornada, salva com você.</h1>
+    <p>Entre ou crie sua conta Google para guardar seu progresso e continuar de onde parou em qualquer dispositivo.</p>
+    <button class="auth-google-btn" id="authGateGoogleBtn" type="button">
+      <span class="auth-google-letter" aria-hidden="true">G</span>
+      Entrar ou criar conta com Google
+    </button>
+    <button class="auth-guest-btn" id="authGateGuestBtn" type="button">Continuar sem conta</button>
+    <small class="auth-gate-note">Crie uma conta para sincronizar; continue sem conta se preferir.</small>
+    <div class="auth-gate-status" id="authGateStatus" role="status" aria-live="polite"></div>
+  </div>
+</div>
+<div class="auth-gate hidden" id="profileOnboarding" role="dialog" aria-modal="true" aria-labelledby="profileOnboardingTitle">
+  <div class="auth-gate-card onboarding-card">
+    <span class="auth-gate-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32"><path d="M24.7 5.6C15.1 6.2 8.5 11.1 8.5 18.1c0 4.1 3 7.3 7.2 7.3 7.1 0 10.8-7.3 9-19.8Z"/><path d="M7.5 26.5c4.3-5.8 8.4-9.6 13.7-13.4"/></svg>
+    </span>
+    <span class="eyebrow">PERSONALIZE SUA JORNADA</span>
+    <h1 id="profileOnboardingTitle">Como quer ser chamado?</h1>
+    <p>Complete seu perfil. Idade e gênero são opcionais e você pode alterá-los depois.</p>
+    <label>Apelido
+      <input type="text" id="onboardingNickname" maxlength="60" placeholder="Seu nome ou apelido">
+    </label>
+    <div class="onboarding-fields">
+      <label>Idade (opcional)
+        <input type="number" id="onboardingAge" min="1" max="120" step="1" inputmode="numeric" placeholder="Ex.: 30">
+      </label>
+      <label>Gênero (opcional)
+        <select id="onboardingGender">
+          <option value="">Prefiro não informar</option>
+          <option value="Mulher">Mulher</option>
+          <option value="Homem">Homem</option>
+          <option value="Não binário">Não binário</option>
+          <option value="Outro">Outro</option>
+        </select>
+      </label>
+    </div>
+    <button class="auth-google-btn onboarding-save" id="saveOnboarding" type="button">Salvar e continuar</button>
+    <button class="onboarding-skip" id="skipOnboarding" type="button">Pular por enquanto</button>
+    <div class="auth-gate-status" id="onboardingStatus" role="status" aria-live="polite"></div>
+  </div>
+</div>
+<div id="protectedApp" inert aria-hidden="true">
 <div class="top-profile" id="topProfile" aria-label="Perfil do usuário">
   <div class="top-profile-avatar" id="topProfileAvatar">+</div>
   <span id="topProfileName">Sua jornada</span>
@@ -23,6 +71,7 @@
   </button>
   <div class="settings-menu hidden" id="settingsMenu" role="menu">
     <div class="settings-menu-title"><span>Configurações</span><small>Personalize sua jornada</small></div>
+    <button type="button" role="menuitem" id="googleAuthBtn" class="settings-auth-btn"><span class="settings-menu-icon google-mark">G</span><span><strong id="googleAuthLabel">Entrar com Google</strong><small id="googleAuthStatus">Salvar e sincronizar sua jornada</small></span></button>
     <button type="button" role="menuitem" id="settingsProfile"><span class="settings-menu-icon">◉</span><span><strong>Perfil</strong><small>Nome e foto</small></span></button>
     <button type="button" role="menuitem" id="reminderBtn"><span class="settings-menu-icon">◷</span><span><strong>Lembrete</strong><small>Horário de foco</small></span></button>
     <button type="button" role="menuitem" id="exportBtn"><span class="settings-menu-icon">↓</span><span><strong>Exportar dados</strong><small>Baixar resumo em PDF</small></span></button>
@@ -41,7 +90,7 @@
 
     <div class="setup-card" id="setupCard">
       <div class="card-title"><div><span class="mini-label">COMEÇAR</span><h2>Configure sua jornada</h2></div><div class="shield">✓</div></div>
-      <p>Esses dados são usados apenas para calcular seu progresso neste navegador.</p>
+      <p>Sem uma conta, seus dados ficam neste dispositivo. Entre com Google para sincronizá-los entre aparelhos.</p>
       <div class="form-grid">
         <label>Cigarros por dia<input type="number" id="cigarrosDia" min="1" placeholder="10"></label>
         <label>Preço do maço<input type="number" id="precoMaco" min="0" step="0.01" placeholder="12,00"></label>
@@ -156,7 +205,7 @@
   <div class="cookie-content">
     <div>
       <strong>Este site usa cookies</strong>
-      <p>Usamos cookies para lembrar seu tema e nome de perfil no navegador, sem enviar dados para um servidor.</p>
+      <p>Usamos cookies para lembrar sua preferência de tema e nome de perfil neste navegador.</p>
     </div>
     <div class="cookie-actions">
       <button class="primary-btn" id="acceptCookies">Aceitar</button>
@@ -188,12 +237,27 @@
     <p>Salve seu nome uma vez e ajuste quando quiser. Também pode adicionar uma foto.</p>
 
     <label>Nome do usuário
-      <input type="text" id="profileName" placeholder="Como você quer ser chamado?">
+      <input type="text" id="profileName" maxlength="60" placeholder="Como você quer ser chamado?">
+    </label>
+
+    <label>Idade (opcional)
+      <input type="number" id="profileAge" min="1" max="120" step="1" inputmode="numeric" placeholder="Ex.: 30">
+    </label>
+
+    <label>Gênero (opcional)
+      <select id="profileGender">
+        <option value="">Prefiro não informar</option>
+        <option value="Mulher">Mulher</option>
+        <option value="Homem">Homem</option>
+        <option value="Não binário">Não binário</option>
+        <option value="Outro">Outro</option>
+      </select>
     </label>
 
     <label>Foto de perfil
-      <input type="file" id="profilePhoto" accept="image/*">
+      <input type="file" id="profilePhoto" accept="image/*,.heic,.heif">
     </label>
+    <div class="profile-photo-status" id="profilePhotoStatus" role="status" aria-live="polite"></div>
 
     <button class="primary-btn full" id="saveProfile">Salvar</button>
   </div>
@@ -236,6 +300,8 @@
   </div>
 </div>
 <div class="toast" id="toast"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="script.js"></script>
 <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{});}</script>
 </body>

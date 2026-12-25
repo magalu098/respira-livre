@@ -21,11 +21,13 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
+  overflow-x: clip;
   background:
     radial-gradient(circle at 10% 8%, rgba(127, 215, 181, 0.08), transparent 28rem),
     radial-gradient(circle at 92% 18%, rgba(87, 144, 130, 0.1), transparent 32rem),
@@ -211,6 +213,208 @@ header.topbar {
   gap: 10px;
 }
 
+body.auth-gated {
+  overflow: hidden;
+}
+
+.auth-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  overflow: auto;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(127, 215, 181, 0.13), transparent 25rem),
+    linear-gradient(145deg, #061b18 0%, #0a2925 58%, #071d1b 100%);
+  color: #edf5f1;
+}
+
+.auth-gate-card {
+  width: min(440px, 100%);
+  padding: clamp(28px, 6vw, 48px);
+  border: 1px solid rgba(127, 215, 181, 0.2);
+  border-radius: 28px;
+  background: rgba(9, 37, 34, 0.76);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(16px);
+  text-align: center;
+  animation: auth-card-in 550ms cubic-bezier(.2,.8,.2,1) both;
+}
+
+.auth-gate-mark {
+  width: 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 20px;
+  border: 1px solid rgba(127, 215, 181, 0.34);
+  border-radius: 20px;
+  background: rgba(127, 215, 181, 0.09);
+}
+
+.auth-gate-mark svg {
+  width: 38px;
+  fill: none;
+  stroke: #7fd7b5;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.auth-gate-card > .eyebrow {
+  color: #7fd7b5;
+  letter-spacing: 0.18em;
+}
+
+.auth-gate-card h1 {
+  margin: 12px 0;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(2rem, 7vw, 2.8rem);
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+}
+
+.auth-gate-card > p {
+  margin: 0 auto 24px;
+  max-width: 350px;
+  color: rgba(237, 245, 241, 0.72);
+  font-size: 0.95rem;
+}
+
+.auth-google-btn {
+  width: 100%;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  border-radius: 14px;
+  background: #ffffff;
+  color: #19332f;
+  font-size: 0.92rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.auth-google-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.2);
+}
+
+.auth-guest-btn {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 10px;
+  border: 1px solid rgba(237, 245, 241, 0.16);
+  border-radius: 14px;
+  background: transparent;
+  color: rgba(237, 245, 241, 0.78);
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 180ms ease;
+}
+
+.auth-guest-btn:hover {
+  border-color: rgba(127, 215, 181, 0.42);
+  background: rgba(127, 215, 181, 0.08);
+  color: #edf5f1;
+}
+
+.auth-google-letter {
+  color: #4285f4;
+  font-family: Arial, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 900;
+}
+
+.auth-gate-note {
+  display: block;
+  margin-top: 16px;
+  color: rgba(237, 245, 241, 0.54);
+  font-size: 0.75rem;
+}
+
+.auth-gate-status {
+  min-height: 20px;
+  margin-top: 10px;
+  color: #f2b1a5;
+  font-size: 0.8rem;
+}
+
+.onboarding-card {
+  width: min(520px, 100%);
+  text-align: left;
+}
+
+.onboarding-card .auth-gate-mark {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.onboarding-card > p {
+  margin-left: 0;
+}
+
+.onboarding-card label {
+  display: grid;
+  gap: 7px;
+  color: rgba(237, 245, 241, 0.8);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.onboarding-card label input,
+.onboarding-card label select {
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid rgba(237, 245, 241, 0.16);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #edf5f1;
+}
+
+.onboarding-card label select option {
+  background: #102b28;
+  color: #edf5f1;
+}
+
+.onboarding-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.onboarding-save {
+  margin-top: 20px;
+}
+
+.onboarding-skip {
+  width: 100%;
+  min-height: 42px;
+  margin-top: 8px;
+  border: 0;
+  background: transparent;
+  color: rgba(237, 245, 241, 0.68);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.onboarding-skip:hover {
+  color: #7fd7b5;
+}
+
+@keyframes auth-card-in {
+  from { opacity: 0; transform: translateY(14px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
  .top-profile {
   position: fixed;
   top: 18px;
@@ -333,6 +537,22 @@ header.topbar {
 .settings-menu-title small {
   color: rgba(237, 245, 241, 0.58);
   font-size: 0.72rem;
+}
+
+.settings-menu button.settings-auth-btn {
+  margin-bottom: 5px;
+  border: 1px solid rgba(127, 215, 181, 0.15);
+  background: rgba(127, 215, 181, 0.06);
+}
+
+.settings-menu button.settings-auth-btn:hover {
+  background: rgba(127, 215, 181, 0.13);
+}
+
+.settings-menu-icon.google-mark {
+  font-family: Arial, sans-serif;
+  font-size: 1.1rem;
+  font-weight: 900;
 }
 
 .settings-menu button {
@@ -2283,6 +2503,14 @@ body.opening-active {
   color: var(--muted);
 }
 
+.profile-photo-status {
+  min-height: 1.25em;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
 .profile-modal .full {
   margin-top: 22px;
 }
@@ -2428,6 +2656,18 @@ footer {
 }
 
 @media (max-width: 640px) {
+  .onboarding-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-gate {
+    padding: 14px;
+  }
+
+  .onboarding-card {
+    padding: 24px 20px;
+  }
+
   .nav {
     padding-inline: 14px;
   }
